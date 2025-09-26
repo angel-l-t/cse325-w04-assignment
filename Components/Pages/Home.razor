@@ -1,0 +1,57 @@
+﻿@page "/"
+@rendermode InteractiveServer
+
+<PageTitle>Connect 4 Setup</PageTitle>
+
+<h3>Player 1 Color</h3>
+<div>
+    @foreach (var color in availableColors)
+    {
+        <label style="margin-right: 15px;">
+            <input type="radio" 
+                   name="player1color" 
+                   value="@color"
+                   checked="@(color == selectedPlayer1Color)"
+                   disabled="@(color == selectedPlayer2Color)"
+                   @onchange="() => selectedPlayer1Color = color" />
+            @color.Name
+        </label>
+    }
+</div>
+
+<h3 style="margin-top: 20px;">Player 2 Color</h3>
+<div>
+    @foreach (var color in availableColors)
+    {
+        <label style="margin-right: 15px;">
+            <input type="radio" 
+                   name="player2color" 
+                   value="@color"
+                   checked="@(color == selectedPlayer2Color)"
+                   disabled="@(color == selectedPlayer1Color)"
+                   @onchange="() => selectedPlayer2Color = color" />
+            @color.Name
+        </label>
+    }
+</div>
+
+<hr style="margin-top: 25px;" />
+
+<Board @rendermode="InteractiveServer"
+       BoardColor="System.Drawing.Color.Black"
+       Player1Color="selectedPlayer1Color"
+       Player2Color="selectedPlayer2Color" />
+
+@code {
+    // 1. List of available colors to choose from
+    private List<System.Drawing.Color> availableColors = new()
+    {
+        System.Drawing.Color.Blue,
+        System.Drawing.Color.Red,
+        System.Drawing.Color.Yellow
+    };
+
+    // 2. Variables to store the current selections
+    private System.Drawing.Color selectedPlayer1Color = System.Drawing.Color.Blue;
+    private System.Drawing.Color selectedPlayer2Color = System.Drawing.Color.Red;
+}
